@@ -1,0 +1,26 @@
+services:
+
+  postgres_proj07:
+    image: postgres:15
+    container_name: postgres_proj07
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: regp2569
+      POSTGRES_DB: engdados
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api_proj07:
+    build: .
+    container_name: api_proj07
+    env_file:
+      - .env
+    ports:
+      - "8001:8000"
+    depends_on:
+      - postgres_proj07
+
+volumes:
+  postgres_data:
